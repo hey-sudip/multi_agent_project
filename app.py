@@ -45,6 +45,51 @@ st.markdown("""
         border: none !important;
         color: white !important;
     }
+    .creator {
+        text-align: center;
+        color: #9ca3af;
+        font-size: 0.9rem;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #2e2e4a;
+    }
+    .creator b {
+        background: linear-gradient(90deg, #a78bfa, #60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .sidebar-creator {
+        text-align: center;
+        color: #9ca3af;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+    .sidebar-creator b {
+        color: #e5e7eb;
+        font-size: 0.95rem;
+    }
+    .social-links {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    .social-links a {
+        text-decoration: none;
+        color: #e5e7eb;
+        background: #1e1e35;
+        border: 1px solid #3b3b5c;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .social-links a:hover {
+        background: linear-gradient(90deg, #7c3aed, #2563eb);
+        border-color: transparent;
+        color: white;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -117,6 +162,19 @@ with st.sidebar:
         if st.button(ex, use_container_width=True):
             st.session_state.topic = ex
             st.rerun()
+
+    st.divider()
+    st.markdown("""
+    <div class="sidebar-creator">
+        Created by<br>
+        <b>Sudip Pradhan</b><br>
+        Data Scientist
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/sudip-pradhan-0238532b6/" target="_blank">in LinkedIn</a>
+            <a href="https://github.com/hey-sudip" target="_blank">⌘ GitHub</a>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ---------------- Header ----------------
 st.markdown('<p class="main-title">AI Research Agent</p>', unsafe_allow_html=True)
@@ -216,3 +274,14 @@ if result:
 
 else:
     st.info("👈 Enter your Gemini + Tavily keys in the sidebar, then enter a topic and click **Research**.")
+
+# ---------------- Footer ----------------
+st.markdown("""
+<div class="creator">
+    Created by <b>Sudip Pradhan</b> &nbsp;•&nbsp; Data Scientist
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/sudip-pradhan-0238532b6/" target="_blank">in LinkedIn</a>
+        <a href="https://github.com/hey-sudip" target="_blank">⌘ GitHub</a>
+    </div>
+</div>
+""", unsafe_allow_html=True)
