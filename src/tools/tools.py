@@ -1,8 +1,6 @@
 from langchain.tools import tool
 
 import requests
-from dotenv import load_dotenv
-import os
 from tavily import TavilyClient
 from rich import print
 
@@ -10,26 +8,27 @@ from bs4 import BeautifulSoup
 from readability import Document
 import trafilatura
 import re
-load_dotenv()
-tavily = TavilyClient(api_key = os.getenv("TAVILY_API_KEY"))
 
+def build_web_search_tool(tavily_api_key: str):
+    tavily = TavilyClient(api_key=tavily_api_key)
+
+    @tool
+    def web_search(query: str) -> str:
+        """Search the web for recent and reliable information on a topic. Returns Titles, URLs and snippets."""
+        results = tavily.search(query=query, max_results=2)
+
+        out = []
+
+        for r in results['results']:
+            out.append(
+                f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}\n"
+            )
+
+        return "\n----\n".join(out)
+
+    return web_search
 
 @tool
-def web_search(query : str) -> str:
-    """Search the web for recent and reliable information on a topic . Returns Titles , URLs and snippets."""
-    results = tavily.search(query=query,max_results=2)
-
-    out = []
-
-    for r in results['results']:
-        out.append(
-            f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}\n"
-        )
-    
-    return "\n----\n".join(out)
-    
-    
-@tool 
 def scrape_url(url: str) -> str:
     """
     Scrape and extract clean readable content from a URL.
@@ -69,7 +68,7 @@ def scrape_url(url: str) -> str:
 
         if extracted and len(extracted.strip()) > 200:
             cleaned = re.sub(r'\s+', ' ', extracted)
-            return cleaned[:5000]
+            return cleaned[:2500]
 
         # ──────────────────────────────────────────────────
         # Strategy 2 → readability
